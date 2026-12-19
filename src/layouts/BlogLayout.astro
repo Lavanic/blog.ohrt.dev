@@ -107,6 +107,21 @@ const about = published
 </html>
 
 <style is:global>
+  /* instagram's browser shows white when the page is pulled past its top. a sheet of the
+     page's colour pinned behind everything is there to show instead. the colour on html
+     keeps body's backdrop on body, so the sheet sits under it and never over it */
+  html {
+    background: #202E46;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #202E46;
+  }
+
   body {
     margin: 0;
     background:
